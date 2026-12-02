@@ -9,8 +9,8 @@ Two modes, chosen by bar time (the bar time in each batch, never the wall clock)
   position cap; every sell is clamped to the quantity actually held.
 - RACE window (any other bar time): a causal engine that never uses future bars:
   a diversified core (USD 200 in each of NVDAX/QQQX/SPYX/TSLAX, bought at bar 2
-  and held), a dip sleeve on the two volatile symbols (buy USD 150 when the close
-  is >=1.8% below its trailing 120-bar high; sell at +1.0% over the dip entry or
+  and held), a dip sleeve on the two volatile symbols (buy USD 200 when the close
+  is >=1.5% below its trailing 120-bar high; sell at +1.0% over the dip entry or
   after 300 bars), churn insurance (tiny USD 50 SPYX round trips from bar 1100
   until 22 trades are sent, so the 20-trade guardrail is met), and a drawdown
   brake (flatten everything and stop if equity falls 8% below its peak).
@@ -98,8 +98,8 @@ def dev_orders(state, idx):
 CORE_EACH = 200_000_000
 DIP_SYMBOLS = ("NVDAX", "TSLAX")
 DIP_LOOKBACK = 120
-DIP_DROP = 0.018
-DIP_SIZE = 150_000_000
+DIP_DROP = 0.015
+DIP_SIZE = 200_000_000
 DIP_TAKE = 0.010
 DIP_MAX_HOLD = 300
 CHURN_FROM = 1100
